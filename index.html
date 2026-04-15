@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ArtSingle Productions | Video Production Services</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0A0A0F;
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            color: #f0f0f0;
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animated grain / noise texture (subtle film grain effect) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* main container with cinematic border glow */
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1300px;
+            margin: 2rem;
+            padding: 1.5rem;
+        }
+
+        .hero-card {
+            background: rgba(12, 12, 18, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.1) inset, 0 0 30px rgba(0,0,0,0.5);
+            padding: 3rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* dynamic gradient accents */
+        .accent-glow {
+            position: relative;
+        }
+
+        /* logo / brand section */
+        .brand {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-icon {
+            font-size: 4.2rem;
+            background: linear-gradient(135deg, #FFD966, #E6B422);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 4px 12px rgba(230, 180, 34, 0.3));
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #FFFFFF, #FFE6A3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #B9B9D2;
+            letter-spacing: 0.3px;
+            border-top: 1px dashed rgba(255,215,0,0.3);
+            display: inline-block;
+            padding-top: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* main visual divider with camera reel concept */
+        .divider-cam {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+            color: #FFD966;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .divider-cam i {
+            font-size: 1.4rem;
+        }
+
+        /* construction zone message */
+        .construction-message {
+            text-align: center;
+            max-width: 680px;
+            margin: 1.5rem auto 2rem auto;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 215, 0, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.8rem;
+        }
+
+        .status-badge i {
+            font-size: 1rem;
+            color: #FFD966;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(115deg, #F0F0FF, #CCCCEE);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #CBCBE5;
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #FFD966;
+            font-weight: 600;
+        }
+
+        /* cinematic progress bar (simulated) */
+        .production-bar {
+            margin: 2rem auto;
+            max-width: 480px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #aaaacc;
+        }
+
+        .bar-bg {
+            background: #1E1E2C;
+            border-radius: 100px;
+            height: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px #00000033;
+        }
+
+        .bar-fill {
+            width: 68%;
+            height: 100%;
+            background: linear-gradient(90deg, #FFD966, #E6B422);
+            border-radius: 100px;
+            position: relative;
+            animation: shimmer 2.2s infinite linear;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* service icons grid (video production preview) */
+        .services-preview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 2.8rem 0 2.2rem;
+        }
+
+        .service-item {
+            background: rgba(20, 20, 30, 0.65);
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+        }
+
+        .service-item i {
+            color: #FFD966;
+            font-size: 1.1rem;
+        }
+
+        .service-item:hover {
+            border-color: #FFD966;
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* countdown / launch info */
+        .launch-info {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            margin-top: 2rem;
+            text-align: center;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .launch-info p {
+            font-size: 0.9rem;
+            color: #BFBFDD;
+        }
+
+        .launch-info i {
+            margin-right: 0.4rem;
+            color: #FFD966;
+        }
+
+        .email-notify {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .email-input {
+            background: #111118;
+            border: 1px solid #333344;
+            border-radius: 60px;
+            padding: 0.75rem 1.5rem;
+            font-family: 'Inter', monospace;
+            width: 260px;
+            outline: none;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .email-input:focus {
+            border-color: #FFD966;
+            box-shadow: 0 0 8px rgba(255, 217, 102, 0.3);
+        }
+
+        .notify-btn {
+            background: linear-gradient(105deg, #FFD966, #E6B422);
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            color: #0A0A0F;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notify-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(230, 180, 34, 0.4);
+            background: linear-gradient(105deg, #FFE08C, #F0BC2E);
+        }
+
+        /* social links */
+        .social-links {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+
+        .social-links a {
+            color: #BABADF;
+            font-size: 1.6rem;
+            transition: all 0.2s;
+            background: rgba(255,255,245,0.03);
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 217, 102, 0.2);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #FFD966;
+            border-color: #FFD966;
+            transform: translateY(-3px);
+            background: rgba(255, 217, 102, 0.08);
+        }
+
+        /* footer copyright */
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            color: #6F6F8A;
+            letter-spacing: 0.5px;
+        }
+
+        /* responsive */
+        @media (max-width: 680px) {
+            .hero-card {
+                padding: 1.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .service-item {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .email-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="hero-card">
+        <div class="brand">
+            <div class="logo-icon">
+                <i class="fas fa-film"></i> <i class="fas fa-video"></i>
+            </div>
+            <h1>ArtSingle Productions</h1>
+            <div class="tagline">
+                <i class="fas fa-camera"></i> Video Production Services · Creative Storytelling
+            </div>
+        </div>
+
+        <div class="divider-cam">
+            <i class="fas fa-clapperboard"></i>
+            <span>✦</span>
+            <i class="fas fa-play-circle"></i>
+            <span>✦</span>
+            <i class="fas fa-sliders-h"></i>
+        </div>
+
+        <div class="construction-message">
+            <div class="status-badge">
+                <i class="fas fa-hard-hat"></i> UNDER CONSTRUCTION
+                <i class="fas fa-tools"></i>
+            </div>
+            <h2>New cinematic experience<br> is loading...</h2>
+            <p class="description">
+                We are working behind the scenes to bring you a stunning visual hub.  
+                <span class="highlight">ArtSingle Productions</span> specializes in high-end video production — from commercials & music videos to corporate storytelling.
+            </p>
+            <p class="description" style="font-size:0.95rem">
+                Our new website is currently in development, but you can already expect <strong>bold creativity, professional gear, and uncompromised quality</strong>.
+            </p>
+        </div>
+
+        <!-- cinematic progress simulation -->
+        <div class="production-bar">
+            <div class="bar-label">
+                <span><i class="fas fa-cog"></i> production progress</span>
+                <span>68%</span>
+            </div>
+            <div class="bar-bg">
+                <div class="bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- core services snippet -->
+        <div class="services-preview">
+            <span class="service-item"><i class="fas fa-video"></i> Commercials</span>
+            <span class="service-item"><i class="fas fa-music"></i> Music Videos</span>
+            <span class="service-item"><i class="fas fa-bullhorn"></i> Brand Films</span>
+            <span class="service-item"><i class="fas fa-calendar-alt"></i> Event Coverage</span>
+            <span class="service-item"><i class="fas fa-drone"></i> Aerial Cinema</span>
+        </div>
+
+        <!-- launch teaser & simple notify (simulated demo) -->
+        <div class="launch-info">
+            <p><i class="fas fa-hourglass-half"></i> Official launch — coming this season</p>
+            <p style="font-size:0.85rem; margin-top: 6px;">Be the first to see our showreel & exclusive offers</p>
+            <div class="email-notify">
+                <input type="email" class="email-input" id="notifyEmail" placeholder="your best email" aria-label="Email for notification">
+                <button class="notify-btn" id="notifyBtn"><i class="fas fa-paper-plane"></i> Notify Me</button>
+            </div>
+            <small id="notifyFeedback" style="display: block; margin-top: 10px; font-size: 0.7rem; color: #E6B422;"></small>
+        </div>
+
+        <!-- social channels (conceptual) -->
+        <div class="social-links">
+            <a href="#" aria-label="Instagram" id="socialInsta"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Vimeo" id="socialVimeo"><i class="fab fa-vimeo-v"></i></a>
+            <a href="#" aria-label="YouTube" id="socialYoutube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn" id="socialLinkedin"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+
+        <div class="footer-note">
+            <i class="far fa-copyright"></i> 2025 ArtSingle Productions — Video Production Services. All creative visions reserved.
+        </div>
+    </div>
+</div>
+
+<!-- simple demo interactive: notify button + social placeholder prevention -->
+<script>
+    (function() {
+        // Notify button demo (no actual backend, just user feedback)
+        const notifyBtn = document.getElementById('notifyBtn');
+        const emailInput = document.getElementById('notifyEmail');
+        const feedbackSpan = document.getElementById('notifyFeedback');
+        
+        function showMessage(msg, isError = false) {
+            if(feedbackSpan) {
+                feedbackSpan.innerHTML = msg;
+                feedbackSpan.style.color = isError ? '#FFAA88' : '#FFD966';
+                setTimeout(() => {
+                    if(feedbackSpan.innerHTML === msg) {
+                        feedbackSpan.innerHTML = '';
+                    }
+                }, 4000);
+            }
+        }
+
+        if(notifyBtn && emailInput) {
+            notifyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                if(email === "") {
+                    showMessage("📧 Please enter an email address to get updates.", true);
+                    return;
+                }
+                if(!email.includes('@') || !email.includes('.')) {
+                    showMessage("✨ That doesn't look like a valid email. Try again?", true);
+                    return;
+                }
+                // simple positive simulation
+                showMessage(`🎬 Thanks! We'll notify "${email}" when ArtSingle Productions launches.`, false);
+                emailInput.value = '';
+                // optional: clear after some seconds
+            });
+        }
+
+        // Social media links dummy behavior (prevent navigation but just show a friendly message)
+        const socialLinks = [
+            { id: 'socialInsta', name: 'Instagram' },
+            { id: 'socialVimeo', name: 'Vimeo' },
+            { id: 'socialYoutube', name: 'YouTube' },
+            { id: 'socialLinkedin', name: 'LinkedIn' }
+        ];
+        
+        socialLinks.forEach(link => {
+            const el = document.getElementById(link.id);
+            if(el) {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // elegant under-construction toast (simple)
+                    const toastMsg = document.createElement('div');
+                    toastMsg.innerText = `📽️ ${link.name} page — coming soon with ArtSingle Productions showreel!`;
+                    toastMsg.style.position = 'fixed';
+                    toastMsg.style.bottom = '20px';
+                    toastMsg.style.left = '50%';
+                    toastMsg.style.transform = 'translateX(-50%)';
+                    toastMsg.style.backgroundColor = '#1E1E2C';
+                    toastMsg.style.color = '#FFD966';
+                    toastMsg.style.padding = '10px 20px';
+                    toastMsg.style.borderRadius = '40px';
+                    toastMsg.style.fontSize = '0.8rem';
+                    toastMsg.style.fontWeight = '500';
+                    toastMsg.style.border = '1px solid rgba(255,215,0,0.5)';
+                    toastMsg.style.backdropFilter = 'blur(10px)';
+                    toastMsg.style.zIndex = '999';
+                    toastMsg.style.fontFamily = "'Inter', sans-serif";
+                    toastMsg.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
+                    document.body.appendChild(toastMsg);
+                    setTimeout(() => {
+                        toastMsg.style.opacity = '0';
+                        setTimeout(() => toastMsg.remove(), 500);
+                    }, 2800);
+                });
+            }
+        });
+
+        // optional small cinematic console greeting
+        console.log("%c🎬 ArtSingle Productions — Crafting visual stories. Site under construction but coming soon! 🎥", "color: #FFD966; font-size: 14px; font-weight: bold;");
+    })();
+</script>
+</body>
+</html>
