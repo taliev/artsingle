@@ -1,541 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>ArtSingle Productions | Video Production Services</title>
-    <!-- Google Fonts for modern typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (free icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #0A0A0F;
-            font-family: 'Inter', 'Space Grotesk', sans-serif;
-            color: #f0f0f0;
-            line-height: 1.4;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* animated grain / noise texture (subtle film grain effect) */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
-            pointer-events: none;
-            opacity: 0.3;
-            z-index: 1;
-        }
-
-        /* main container with cinematic border glow */
-        .wrapper {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 1300px;
-            margin: 2rem;
-            padding: 1.5rem;
-        }
-
-        .hero-card {
-            background: rgba(12, 12, 18, 0.75);
-            backdrop-filter: blur(12px);
-            border-radius: 3rem;
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.1) inset, 0 0 30px rgba(0,0,0,0.5);
-            padding: 3rem 2rem;
-            transition: all 0.3s ease;
-        }
-
-        /* dynamic gradient accents */
-        .accent-glow {
-            position: relative;
-        }
-
-        /* logo / brand section */
-        .brand {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .logo-icon {
-            font-size: 4.2rem;
-            background: linear-gradient(135deg, #FFD966, #E6B422);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-block;
-            margin-bottom: 0.75rem;
-            filter: drop-shadow(0 4px 12px rgba(230, 180, 34, 0.3));
-        }
-
-        h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(to right, #FFFFFF, #FFE6A3);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 0.5rem;
-        }
-
-        .tagline {
-            font-size: 1.2rem;
-            font-weight: 400;
-            color: #B9B9D2;
-            letter-spacing: 0.3px;
-            border-top: 1px dashed rgba(255,215,0,0.3);
-            display: inline-block;
-            padding-top: 0.8rem;
-            margin-top: 0.5rem;
-        }
-
-        /* main visual divider with camera reel concept */
-        .divider-cam {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0 1rem;
-            color: #FFD966;
-            font-size: 1rem;
-            opacity: 0.7;
-        }
-
-        .divider-cam i {
-            font-size: 1.4rem;
-        }
-
-        /* construction zone message */
-        .construction-message {
-            text-align: center;
-            max-width: 680px;
-            margin: 1.5rem auto 2rem auto;
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            background: rgba(255, 215, 0, 0.12);
-            backdrop-filter: blur(4px);
-            padding: 0.5rem 1.4rem;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            margin-bottom: 1.8rem;
-        }
-
-        .status-badge i {
-            font-size: 1rem;
-            color: #FFD966;
-        }
-
-        h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(115deg, #F0F0FF, #CCCCEE);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .description {
-            font-size: 1.1rem;
-            color: #CBCBE5;
-            margin: 1rem 0;
-            line-height: 1.5;
-        }
-
-        .highlight {
-            color: #FFD966;
-            font-weight: 600;
-        }
-
-        /* cinematic progress bar (simulated) */
-        .production-bar {
-            margin: 2rem auto;
-            max-width: 480px;
-        }
-
-        .bar-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 500;
-            margin-bottom: 0.6rem;
-            color: #aaaacc;
-        }
-
-        .bar-bg {
-            background: #1E1E2C;
-            border-radius: 100px;
-            height: 8px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 3px #00000033;
-        }
-
-        .bar-fill {
-            width: 68%;
-            height: 100%;
-            background: linear-gradient(90deg, #FFD966, #E6B422);
-            border-radius: 100px;
-            position: relative;
-            animation: shimmer 2.2s infinite linear;
-            background-size: 200% 100%;
-        }
-
-        @keyframes shimmer {
-            0% { background-position: 0% 0; }
-            100% { background-position: 200% 0; }
-        }
-
-        /* service icons grid (video production preview) */
-        .services-preview {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.8rem;
-            margin: 2.8rem 0 2.2rem;
-        }
-
-        .service-item {
-            background: rgba(20, 20, 30, 0.65);
-            backdrop-filter: blur(4px);
-            padding: 0.8rem 1.6rem;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            font-weight: 500;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: all 0.2s;
-        }
-
-        .service-item i {
-            color: #FFD966;
-            font-size: 1.1rem;
-        }
-
-        .service-item:hover {
-            border-color: #FFD966;
-            background: rgba(255, 215, 0, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* countdown / launch info */
-        .launch-info {
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 2rem;
-            padding: 1.2rem 1.8rem;
-            margin-top: 2rem;
-            text-align: center;
-            max-width: 550px;
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-        }
-
-        .launch-info p {
-            font-size: 0.9rem;
-            color: #BFBFDD;
-        }
-
-        .launch-info i {
-            margin-right: 0.4rem;
-            color: #FFD966;
-        }
-
-        .email-notify {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-            margin-top: 1rem;
-        }
-
-        .email-input {
-            background: #111118;
-            border: 1px solid #333344;
-            border-radius: 60px;
-            padding: 0.75rem 1.5rem;
-            font-family: 'Inter', monospace;
-            width: 260px;
-            outline: none;
-            color: white;
-            transition: all 0.2s;
-        }
-
-        .email-input:focus {
-            border-color: #FFD966;
-            box-shadow: 0 0 8px rgba(255, 217, 102, 0.3);
-        }
-
-        .notify-btn {
-            background: linear-gradient(105deg, #FFD966, #E6B422);
-            border: none;
-            padding: 0.75rem 1.8rem;
-            border-radius: 60px;
-            font-weight: 700;
-            font-family: 'Inter', sans-serif;
-            color: #0A0A0F;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .notify-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 6px 14px rgba(230, 180, 34, 0.4);
-            background: linear-gradient(105deg, #FFE08C, #F0BC2E);
-        }
-
-        /* social links */
-        .social-links {
-            margin-top: 2.5rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.8rem;
-        }
-
-        .social-links a {
-            color: #BABADF;
-            font-size: 1.6rem;
-            transition: all 0.2s;
-            background: rgba(255,255,245,0.03);
-            width: 48px;
-            height: 48px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 217, 102, 0.2);
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            color: #FFD966;
-            border-color: #FFD966;
-            transform: translateY(-3px);
-            background: rgba(255, 217, 102, 0.08);
-        }
-
-        /* footer copyright */
-        .footer-note {
-            text-align: center;
-            margin-top: 3rem;
-            font-size: 0.75rem;
-            color: #6F6F8A;
-            letter-spacing: 0.5px;
-        }
-
-        /* responsive */
-        @media (max-width: 680px) {
-            .hero-card {
-                padding: 1.8rem;
-            }
-            h1 {
-                font-size: 2rem;
-            }
-            h2 {
-                font-size: 1.6rem;
-            }
-            .service-item {
-                padding: 0.5rem 1.2rem;
-                font-size: 0.8rem;
-            }
-            .email-input {
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="ArtSingle Productions — award-winning video, film, photography, wedding and original music production by Tofik Aliev in South Florida.">
+  <title>ArtSingle Productions | Media Production Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-<div class="wrapper">
-    <div class="hero-card">
-        <div class="brand">
-            <div class="logo-icon">
-                <i class="fas fa-film"></i> <i class="fas fa-video"></i>
-            </div>
-            <h1>ArtSingle Productions</h1>
-            <div class="tagline">
-                <i class="fas fa-camera"></i> Video Production Services · Creative Storytelling
-            </div>
-        </div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="ArtSingle Productions home">
+      <img src="assets/logo.png" alt="ArtSingle Productions" width="213" height="85">
+      <span>MEDIA PRODUCTION SERVICES</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="about.html">Backstage</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a class="nav-contact" href="mailto:artsingletv@gmail.com">Let’s Talk <span>↗</span></a>
+    </nav>
+  </header>
 
-        <div class="divider-cam">
-            <i class="fas fa-clapperboard"></i>
-            <span>✦</span>
-            <i class="fas fa-play-circle"></i>
-            <span>✦</span>
-            <i class="fas fa-sliders-h"></i>
+  <main>
+    <section class="hero section-shell" id="about">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT MEDIA PRODUCTION · SOUTH FLORIDA</p>
+        <p class="hero-kicker">Behind every frame,</p>
+        <h1>there’s a story<br>worth <em>feeling.</em></h1>
+        <div class="hero-byline"><span class="byline-dot"></span> I’m <strong>Tofik Aliev</strong> — director, cinematographer & storyteller.</div>
+        <p class="hero-intro">For more than 30 years, I’ve been turning ideas into images and moments into stories. From award-winning music videos and films to documentaries, commercials, corporate projects, photography and wedding films, I bring a cinematic eye and a personal touch to every production.</p>
+        <p class="hero-intro hero-intro-secondary">Based in South Florida, I’ve filmed more than 100 weddings and created imagery for artists, brands, people and places.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#showreel">Explore the work <span>↓</span></a>
+          <a class="text-link" href="mailto:artsingletv@gmail.com">Start a project <span>↗</span></a>
         </div>
+        <div class="hero-note"><span class="note-rule"></span><span>One creative team. A whole world of possibilities.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img src="Backstage/B22.jpg" alt="Tofik Aliev behind the scenes" class="hero-portrait" fetchpriority="high">
+          <div class="portrait-shade"></div>
+          <div class="portrait-index">DIRECTOR’S CUT <span>— 001</span></div>
+          <div class="portrait-caption"><span class="caption-overline">THE EYE BEHIND THE LENS</span><strong>Tofik Aliev</strong><span>Filmmaker · Photographer · Creator</span></div>
+          <div class="portrait-stamp"><span>30+</span><small>YEARS<br>IN FRAME</small></div>
+        </div>
+        <div class="visual-side-note">ART · LIGHT · SOUND · STORY</div>
+      </div>
+    </section>
 
-        <div class="construction-message">
-            <div class="status-badge">
-                <i class="fas fa-hard-hat"></i>
-                <i class="fas fa-tools"></i>
-            </div>
-            <h2>New cinematic experience<br> is loading...</h2>
-            <p class="description">
-                We are working behind the scenes to bring you a stunning visual hub.  
-                <span class="highlight">ArtSingle Productions</span> specializes in high-end video production — from commercials & music videos to corporate storytelling.
-            </p>
-            <p class="description" style="font-size:0.95rem">
-                Our new website is currently in development, but you can already expect <strong>bold creativity, professional gear, and uncompromised quality</strong>.
-            </p>
-        </div>
+    <section class="credentials section-shell" aria-label="Experience highlights">
+      <div class="credential"><strong>30<span>+</span></strong><span>Years creating</span></div>
+      <div class="credential"><strong>100<span>+</span></strong><span>Weddings filmed</span></div>
+      <div class="credential"><strong>360<span>°</span></strong><span>Creative production</span></div>
+      <div class="credential credential-quote"><span>From the first idea<br>to the final frame.</span><span class="gold-dash"></span></div>
+    </section>
 
-        <!-- cinematic progress simulation -->
-        <div class="production-bar">
-            <div class="bar-label">
-                <span><i class="fas fa-cog"></i> production progress</span>
-                <span>68%</span>
-            </div>
-            <div class="bar-bg">
-                <div class="bar-fill"></div>
-            </div>
-        </div>
+    <section class="gallery-section section-shell" id="backstage">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> OFF CAMERA / ON THE MOMENT</p><h2>Life <em>behind</em> the lens.</h2><p class="section-description">The sets, the people, the quiet moments and the beautiful chaos that happen between “action” and “cut.”</p></div>
+        <div class="section-counter"><span>01</span><i></i><span>BACKSTAGE</span></div>
+      </div>
+      <div class="carousel-wrap">
+        <div class="photo-carousel" data-slider data-path="Backstage/B" data-start="1" data-end="41" data-alt="Backstage photograph" aria-label="Backstage photo carousel" tabindex="0"></div>
+        <div class="carousel-bottom"><span class="carousel-hint"><span class="swipe-icon">↔</span> DRAG OR SWIPE TO EXPLORE</span><span class="carousel-count" data-carousel-count>01 / 41</span></div>
+      </div>
+      <div class="center-action"><a class="button button-outline" href="about.html">View all backstage <span>↗</span></a></div>
+    </section>
 
-        <!-- core services snippet -->
-        <div class="services-preview">
-            <span class="service-item"><i class="fas fa-video"></i> Commercials</span>
-            <span class="service-item"><i class="fas fa-music"></i> Music Videos</span>
-            <span class="service-item"><i class="fas fa-bullhorn"></i> Brand Films</span>
-            <span class="service-item"><i class="fas fa-calendar-alt"></i> Event Coverage</span>
-            <span class="service-item"><i class="fas fa-drone"></i> Aerial Cinema</span>
-        </div>
+    <section class="video-section section-shell" id="showreel">
+      <div class="section-heading section-heading-video">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED MOVING IMAGES</p><h2>Videography Portfolio <em>Reels</em></h2><p class="section-description">A few windows into the worlds we create — each project shaped around its own rhythm, emotion and point of view.</p></div>
+        <div class="section-counter"><span>02</span><i></i><span>SHOWREEL</span></div>
+      </div>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-frame"><iframe src="https://vkvideo.ru/video_ext.php?oid=-237754511&amp;id=456239018&amp;hash=0efca3a9e7eff67a&amp;hd=3" title="ArtSingle Productions — Music Videos" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
+          <div class="video-meta"><span class="video-number">01 / MUSIC</span><h3>Music Videos</h3><span class="video-arrow">↗</span></div>
+        </article>
+        <article class="video-card">
+          <div class="video-frame"><iframe src="https://vkvideo.ru/video_ext.php?oid=-237754511&amp;id=456239019&amp;hash=95c2f47967f4ccc1&amp;hd=3" title="ArtSingle Productions — TV and Films" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
+          <div class="video-meta"><span class="video-number">02 / FILM</span><h3>TV / Films</h3><span class="video-arrow">↗</span></div>
+        </article>
+        <article class="video-card">
+          <div class="video-frame"><iframe src="https://vkvideo.ru/video_ext.php?oid=-237754511&amp;id=456239020&amp;hash=ca5603256fd0b816&amp;hd=3" title="ArtSingle Productions — Weddings" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
+          <div class="video-meta"><span class="video-number">03 / CELEBRATIONS</span><h3>Weddings</h3><span class="video-arrow">↗</span></div>
+        </article>
+      </div>
+    </section>
 
-        <!-- launch teaser & simple notify (simulated demo) -->
-        <div class="launch-info">
-            <p><i class="fas fa-hourglass-half"></i> Official launch — coming this season</p>
-            <p style="font-size:0.85rem; margin-top: 6px;">Be the first to see our showreel & exclusive offers</p>
-            <div class="email-notify">
-                <input type="email" class="email-input" id="notifyEmail" placeholder="your best email" aria-label="Email for notification">
-                <button class="notify-btn" id="notifyBtn"><i class="fas fa-paper-plane"></i> Notify Me</button>
-            </div>
-            <small id="notifyFeedback" style="display: block; margin-top: 10px; font-size: 0.7rem; color: #E6B422;"></small>
-        </div>
+    <section class="gallery-section portfolio-preview section-shell" id="portfolio">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> A STUDY IN LIGHT & FORM</p><h2>Photography <em>Portfolio</em></h2><p class="section-description">A collection of images, moments and details — seen through our lens.</p></div>
+        <div class="section-counter"><span>03</span><i></i><span>PHOTOGRAPHY</span></div>
+      </div>
+      <div class="carousel-wrap">
+        <div class="photo-carousel" data-slider data-path="Portfolio_35/PP" data-start="1" data-end="34" data-alt="ArtSingle Productions portfolio photograph" aria-label="Photography portfolio carousel" tabindex="0"></div>
+        <div class="carousel-bottom"><span class="carousel-hint"><span class="swipe-icon">↔</span> DRAG OR SWIPE TO EXPLORE</span><span class="carousel-count" data-carousel-count>01 / 34</span></div>
+      </div>
+      <div class="center-action"><a class="button button-outline" href="portfolio.html">View full portfolio <span>↗</span></a></div>
+    </section>
 
-        <!-- social channels (conceptual) -->
-        <div class="social-links">
-            <a href="#" aria-label="Instagram" id="socialInsta"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Vimeo" id="socialVimeo"><i class="fab fa-vimeo-v"></i></a>
-            <a href="#" aria-label="YouTube" id="socialYoutube"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="LinkedIn" id="socialLinkedin"><i class="fab fa-linkedin-in"></i></a>
-        </div>
+    <section class="services-section section-shell">
+      <div class="services-intro"><p class="eyebrow"><span class="eyebrow-line"></span> WHAT WE CREATE</p><h2>One vision.<br><em>Many formats.</em></h2><p>From a single portrait to a complete audiovisual world, we bring the right people, craft and feeling to every frame.</p><a class="text-link" href="mailto:artsingletv@gmail.com">Tell us what you’re imagining <span>↗</span></a></div>
+      <div class="services-list">
+        <div class="service-row"><span class="service-index">01</span><span class="service-name">Music Videos</span><span class="service-detail">Visual identity / performance / story</span><span class="service-symbol">↗</span></div>
+        <div class="service-row"><span class="service-index">02</span><span class="service-name">Film & Documentary</span><span class="service-detail">Narrative / documentary / television</span><span class="service-symbol">↗</span></div>
+        <div class="service-row"><span class="service-index">03</span><span class="service-name">Commercial & Corporate</span><span class="service-detail">Brand films / campaigns / interviews</span><span class="service-symbol">↗</span></div>
+        <div class="service-row"><span class="service-index">04</span><span class="service-name">Wedding Films</span><span class="service-detail">Cinematic stories / South Florida</span><span class="service-symbol">↗</span></div>
+        <div class="service-row"><span class="service-index">05</span><span class="service-name">Photography</span><span class="service-detail">Portraits / products / fashion / events</span><span class="service-symbol">↗</span></div>
+        <div class="service-row"><span class="service-index">06</span><span class="service-name">Original Music</span><span class="service-detail">Soundtracks / original songs / custom scoring</span><span class="service-symbol">↗</span></div>
+      </div>
+    </section>
 
-        <div class="footer-note">
-            <i class="far fa-copyright"></i> 2025 ArtSingle Productions — Video Production Services. All creative visions reserved.
-        </div>
+
+
+    <section class="contact-band section-shell">
+      <div class="contact-orbit" aria-hidden="true">AS<span>✳</span></div>
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> HAVE A STORY TO TELL?</p><h2>Let’s make something<br><em>unforgettable.</em></h2><p>Have an idea, a date or just a first question? We’d love to hear about it.</p></div>
+      <a class="button button-gold contact-cta" href="mailto:artsingletv@gmail.com">Get in touch <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><img src="assets/logo.png" alt="ArtSingle Productions" width="160" height="64"><span>MEDIA PRODUCTION SERVICES</span></a>
+    <a class="footer-email" href="mailto:artsingletv@gmail.com">artsingletv@gmail.com</a>
+    <div class="footer-socials" aria-label="Social media">
+      <a href="https://www.instagram.com/artsingle.productions" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+      <a href="https://www.facebook.com/taliev/" target="_blank" rel="noopener noreferrer" aria-label="Tofik Aliev on Facebook">FB</a>
+      <a href="https://www.facebook.com/miami.music.video.production" target="_blank" rel="noopener noreferrer" aria-label="Miami Music Video Production on Facebook">MV</a>
     </div>
-</div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> ArtSingle Productions. All creative visions reserved.</span><span>MADE WITH <b>♥</b> IN SOUTH FLORIDA</span></div>
+  </footer>
 
-<!-- simple demo interactive: notify button + social placeholder prevention -->
-<script>
-    (function() {
-        // Notify button demo (no actual backend, just user feedback)
-        const notifyBtn = document.getElementById('notifyBtn');
-        const emailInput = document.getElementById('notifyEmail');
-        const feedbackSpan = document.getElementById('notifyFeedback');
-        
-        function showMessage(msg, isError = false) {
-            if(feedbackSpan) {
-                feedbackSpan.innerHTML = msg;
-                feedbackSpan.style.color = isError ? '#FFAA88' : '#FFD966';
-                setTimeout(() => {
-                    if(feedbackSpan.innerHTML === msg) {
-                        feedbackSpan.innerHTML = '';
-                    }
-                }, 4000);
-            }
-        }
-
-        if(notifyBtn && emailInput) {
-            notifyBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const email = emailInput.value.trim();
-                if(email === "") {
-                    showMessage("📧 Please enter an email address to get updates.", true);
-                    return;
-                }
-                if(!email.includes('@') || !email.includes('.')) {
-                    showMessage("✨ That doesn't look like a valid email. Try again?", true);
-                    return;
-                }
-                // simple positive simulation
-                showMessage(`🎬 Thanks! We'll notify "${email}" when ArtSingle Productions launches.`, false);
-                emailInput.value = '';
-                // optional: clear after some seconds
-            });
-        }
-
-        // Social media links dummy behavior (prevent navigation but just show a friendly message)
-        const socialLinks = [
-            { id: 'socialInsta', name: 'Instagram' },
-            { id: 'socialVimeo', name: 'Vimeo' },
-            { id: 'socialYoutube', name: 'YouTube' },
-            { id: 'socialLinkedin', name: 'LinkedIn' }
-        ];
-        
-        socialLinks.forEach(link => {
-            const el = document.getElementById(link.id);
-            if(el) {
-                el.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    // elegant under-construction toast (simple)
-                    const toastMsg = document.createElement('div');
-                    toastMsg.innerText = `📽️ ${link.name} page — coming soon with ArtSingle Productions showreel!`;
-                    toastMsg.style.position = 'fixed';
-                    toastMsg.style.bottom = '20px';
-                    toastMsg.style.left = '50%';
-                    toastMsg.style.transform = 'translateX(-50%)';
-                    toastMsg.style.backgroundColor = '#1E1E2C';
-                    toastMsg.style.color = '#FFD966';
-                    toastMsg.style.padding = '10px 20px';
-                    toastMsg.style.borderRadius = '40px';
-                    toastMsg.style.fontSize = '0.8rem';
-                    toastMsg.style.fontWeight = '500';
-                    toastMsg.style.border = '1px solid rgba(255,215,0,0.5)';
-                    toastMsg.style.backdropFilter = 'blur(10px)';
-                    toastMsg.style.zIndex = '999';
-                    toastMsg.style.fontFamily = "'Inter', sans-serif";
-                    toastMsg.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
-                    document.body.appendChild(toastMsg);
-                    setTimeout(() => {
-                        toastMsg.style.opacity = '0';
-                        setTimeout(() => toastMsg.remove(), 500);
-                    }, 2800);
-                });
-            }
-        });
-
-        // optional small cinematic console greeting
-        console.log("%c🎬 ArtSingle Productions — Crafting visual stories. Site under construction but coming soon! 🎥", "color: #FFD966; font-size: 14px; font-weight: bold;");
-    })();
-</script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/galleries.js" defer></script>
 </body>
 </html>
