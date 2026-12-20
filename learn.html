@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Практическое обучение свадебной фотографии и видеографии в США. Более 30 лет опыта. Американские свадьбы, оборудование от $500, свет, звук, клиенты, договоры и реальная работа.">
+<title>Свадебная фотография и видеография в США — практическое обучение</title>
+
+<style>
+:root {
+  --bg: #111416;
+  --panel: #1b2022;
+  --gold: #d7b477;
+  --gold-light: #f0d7a7;
+  --white: #f7f5f0;
+  --muted: #b7b7b2;
+  --line: rgba(215,180,119,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+}
+.nav-links a:hover { color: var(--gold); }
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+  linear-gradient(90deg,rgba(10,12,13,.95),rgba(10,12,13,.65),rgba(10,12,13,.3)),
+  url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85")
+  center/cover no-repeat;
+  padding: 150px 0 90px;
+}
+.hero-content { max-width: 800px; }
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.12;
+  font-weight: normal;
+  margin: 25px 0;
+}
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  font-weight: normal;
+  margin: 0 0 25px;
+}
+h3 { color: var(--gold-light); font-size: 20px; }
+p { color: var(--muted); }
+.hero p { max-width: 680px; font-size: 19px; color: #eee; }
+.gold { color: var(--gold); }
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #171717;
+  padding: 15px 25px;
+  font-weight: bold;
+  border: 1px solid var(--gold);
+  transition: .25s;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+.btn-outline {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,.5);
+}
+.btn-outline:hover { border-color: var(--gold); }
+section { padding: 95px 0; }
+.section-dark { background: #171b1d; }
+.section-intro {
+  max-width: 760px;
+  margin-bottom: 45px;
+}
+.section-intro p { font-size: 17px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.card {
+  padding: 27px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.card h3 { margin-top: 0; }
+.number {
+  font-family: Georgia,serif;
+  font-size: 36px;
+  color: var(--gold);
+}
+.quote {
+  border-left: 3px solid var(--gold);
+  padding: 25px 35px;
+  font-family: Georgia,serif;
+  font-size: clamp(20px,3vw,27px);
+  font-style: italic;
+  color: var(--gold-light);
+  margin: 50px 0;
+  background: rgba(215,180,119,.05);
+}
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+  color: var(--muted);
+}
+.checklist li:before {
+  content: "✓";
+  color: var(--gold);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+.tag {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  font-size: 12px;
+  margin: 4px 3px 4px 0;
+}
+.price-box {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 50px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(145deg,#222729,#171a1b);
+}
+.price-box .big {
+  font-family: Georgia,serif;
+  color: var(--gold);
+  font-size: 35px;
+}
+.steps {
+  counter-reset: step;
+}
+.step {
+  padding: 20px 20px 20px 75px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.step:before {
+  counter-increment: step;
+  content: counter(step,decimal-leading-zero);
+  position: absolute;
+  left: 5px;
+  top: 20px;
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 25px;
+}
+.faq details {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  cursor: pointer;
+  color: var(--gold-light);
+  font-size: 18px;
+}
+.faq p { padding-right: 20px; }
+footer {
+  padding: 55px 0;
+  background: #0b0d0e;
+  text-align: center;
+}
+footer p { font-size: 13px; }
+.small { font-size: 13px; }
+.center { text-align: center; }
+@media(max-width:800px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display:none; }
+  .hero { min-height: 700px; }
+}
+@media(max-width:550px) {
+  .grid { grid-template-columns: 1fr; }
+  section { padding: 65px 0; }
+  .price-box { padding: 28px 18px; }
+  .buttons .btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">WEDDING PHOTO & VIDEO</div>
+    <nav class="nav-links">
+      <a href="#about">ОБО МНЕ</a>
+      <a href="#program">ПРОГРАММА</a>
+      <a href="#method">МЕТОДИКА</a>
+      <a href="#faq">ВОПРОСЫ</a>
+      <a href="#contact">КОНТАКТЫ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+<div class="container">
+<div class="hero-content">
+
+<div class="eyebrow">Практическое обучение в США</div>
+
+<h1>Как начать зарабатывать на свадебной фотографии и видеографии, имея оборудование всего от $500?</h1>
+
+<p>
+Научитесь снимать американские свадьбы, работать с профессиональным оборудованием, светом и звуком, находить клиентов и уверенно чувствовать себя на любой свадебной площадке.
+</p>
+
+<p><strong>Более 30 лет личного опыта. Более 100 свадеб. Обучение непосредственно от практикующего свадебного фотографа и видеографа.</strong></p>
+
+<div class="buttons">
+<a class="btn" href="#contact">ХОЧУ СНИМАТЬ СВАДЬБЫ</a>
+<a class="btn btn-outline" href="#program">ПОСМОТРЕТЬ ПРОГРАММУ</a>
+</div>
+
+<p class="small">Онлайн-обучение • PDF-материалы • Видеозвонки • Практические консультации</p>
+
+</div>
+</div>
+</div>
+
+<!-- INTRO -->
+
+<section id="about">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Главное — понять суть</div>
+<h2>Я научу вас не просто держать камеру. Я научу вас работать на американской свадьбе.</h2>
+<p>
+Можно годами изучать фотографии, смотреть YouTube, покупать дорогую технику и посещать курсы. Но когда начинается настоящая свадьба, выясняется, что совершенно непонятно, куда встать, что снимать, как настроить звук, где разместить свет и как успеть за происходящим.
+</p>
+<p>
+Я предлагаю другой путь: разобраться в главном, взять камеру и начать снимать. Без ненужного усложнения, без искусственного нагромождения терминов и без попыток убедить вас, что фотография и видеография доступны только избранным.
+</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="number">30+</div>
+<h3>Лет за камерой</h3>
+<p>Фото и видео сопровождают меня еще со школьных лет.</p>
+</div>
+<div class="card">
+<div class="number">100+</div>
+<h3>Свадеб</h3>
+<p>Практический опыт съемки реальных свадебных событий.</p>
+</div>
+<div class="card">
+<div class="number">$500+</div>
+<h3>Стартовое оборудование</h3>
+<p>Разберемся, как разумно начать с ограниченным бюджетом и постепенно развивать комплект техники.</p>
+</div>
+</div>
+
+<div class="quote">
+«Мое главное правило — понять суть так, чтобы остальное стало ясным само».
+</div>
+
+<p>
+Я много раз брал на работу ассистентов и начинающих фотографов. Среди тех, кто обращался ко мне, были выпускники фотошкол и студенты кинематографических учебных заведений. Мне всегда нравилось объяснять сложные вещи простым языком и показывать, как применять знания непосредственно в работе.
+</p>
+</div>
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="section-dark" id="method">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Мой подход</div>
+<h2>Не забивать голову. Научить работать.</h2>
+<p>Я не собираюсь превращать обучение в бесконечные лекции. Мы разбираем конкретные задачи, реальные ситуации и способы их решения.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Объясняю на пальцах</h3>
+<p>Что нажать, куда посмотреть, как выставить настройки и почему именно так.</p>
+</div>
+<div class="card">
+<h3>Показываю на практике</h3>
+<p>Не просто рассказываю про оборудование, а объясняю, как его использовать на свадьбе.</p>
+</div>
+<div class="card">
+<h3>Разбираем ваши ошибки</h3>
+<p>Анализируем фотографии, видео, настройки, звук, свет и организацию съемки.</p>
+</div>
+<div class="card">
+<h3>Учимся принимать решения</h3>
+<p>Что делать, если отказала камера, пропал звук, изменился таймлайн или пошел дождь.</p>
+</div>
+<div class="card">
+<h3>Готовимся к реальным заказам</h3>
+<p>Учимся общаться с клиентами, рассчитывать стоимость, заключать договоры и готовиться к съемке.</p>
+</div>
+<div class="card">
+<h3>Не бросаю на полпути</h3>
+<p>Обучение продолжается до достижения согласованного результата и завершения программы по взаимному согласию.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- QUOTE -->
+
+<section>
+<div class="container">
+<div class="quote">
+Я 30 лет, еще со школы, снимаю фото и видео. Я нигде этому специально не учился, но, как и Квентин Тарантино, всегда понимал суть и набивал руку на практике.
+<br><br>
+Съемка для меня — не просто работа. Это способ смотреть на мир и запечатлевать все, что я считаю красивым.
+<br><br>
+Во время съемки я как птица в небе и рыба в воде. Техника может подвести, погода может испортиться, но это никогда не заставляло меня теряться. Я всегда находил выход даже из самых непростых ситуаций.
+<br><br>
+Однажды мне пришлось снимать без объектива: я использовал кусочек фольги, скотч и булавку, сделав простейшую диафрагму. А на другой свадьбе я оказался практически с пустыми руками — все оборудование осталось в эвакуированной машине.
+<br><br>
+Историю «Каша из топора на американской свадьбе» расскажу лично при встрече!
+</div>
+</div>
+</section>
+
+<!-- EQUIPMENT -->
+
+<section class="section-dark">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Старт без огромных вложений</div>
+<h2>Не нужно покупать оборудование на $10,000, чтобы начать.</h2>
+<p>
+Мы разберемся, что действительно необходимо для старта, что можно приобрести б/у, что арендовать, а на чем экономить опасно.
+</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Камера и объективы</h3>
+<ul class="checklist">
+<li>Как выбрать первую камеру</li>
+<li>Full Frame и APS-C</li>
+<li>Бюджетные объективы</li>
+<li>Фиксы и Zoom lenses</li>
+<li>Покупка б/у техники</li>
+<li>Проверка камеры перед покупкой</li>
+</ul>
+</div>
+<div class="card">
+<h3>Свет</h3>
+<ul class="checklist">
+<li>Natural light</li>
+<li>On-camera flash</li>
+<li>Off-camera flash</li>
+<li>LED lights</li>
+<li>Light stands и modifiers</li>
+<li>Работа в темных помещениях</li>
+</ul>
+</div>
+<div class="card">
+<h3>Видео и звук</h3>
+<ul class="checklist">
+<li>Штативы и стабилизация</li>
+<li>Wireless microphones</li>
+<li>Audio recorders</li>
+<li>Запись звука с DJ mixer</li>
+<li>Резервная запись аудио</li>
+<li>Power banks и аккумуляторы</li>
+</ul>
+</div>
+</div>
+
+<div class="quote">
+Моя задача — не заставить вас покупать дорогую технику, а научить получать максимально хороший результат из того, что у вас есть.
+</div>
+</div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+
+<section>
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 01 • Photography</div>
+<h2>Профессиональная свадебная фотография с нуля</h2>
+<p>Разберем все, что нужно знать фотографу, чтобы уверенно работать в разных условиях американской свадьбы.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Основы фотографии</h3>
+<ul class="checklist">
+<li>Exposure Triangle</li>
+<li>Aperture — диафрагма</li>
+<li>Shutter Speed — выдержка</li>
+<li>ISO — светочувствительность</li>
+<li>Exposure Compensation</li>
+<li>Depth of Field</li>
+<li>White Balance</li>
+<li>RAW и JPEG</li>
+</ul>
+</div>
+<div class="card">
+<h3>Композиция и фокусировка</h3>
+<ul class="checklist">
+<li>Rule of Thirds</li>
+<li>Leading Lines</li>
+<li>Framing</li>
+<li>Negative Space</li>
+<li>Perspective</li>
+<li>Foreground и Background</li>
+<li>Autofocus Modes</li>
+<li>Eye AF и Tracking</li>
+</ul>
+</div>
+<div class="card">
+<h3>Свет и вспышки</h3>
+<ul class="checklist">
+<li>Hard и Soft Light</li>
+<li>Direct и Bounce Flash</li>
+<li>TTL и Manual Flash</li>
+<li>High-Speed Sync (HSS)</li>
+<li>Flash Exposure Compensation</li>
+<li>One-light и Two-light Setup</li>
+<li>Mixed Lighting</li>
+<li>Контроль цветовой температуры</li>
+</ul>
+</div>
+<div class="card">
+<h3>Свадебные портреты</h3>
+<ul class="checklist">
+<li>Bridal Portraits</li>
+<li>Groom Portraits</li>
+<li>Couple Portraits</li>
+<li>Bridal Party</li>
+<li>Family Formals</li>
+<li>Candid Photography</li>
+<li>Posing и Directing</li>
+<li>Групповые фотографии</li>
+</ul>
+</div>
+<div class="card">
+<h3>Сложные условия</h3>
+<ul class="checklist">
+<li>Low-light Photography</li>
+<li>Indoor и Outdoor</li>
+<li>Backlight</li>
+<li>Контровой свет</li>
+<li>Съемка в церквях</li>
+<li>Смешанное освещение</li>
+<li>Движение и смаз</li>
+<li>Съемка в темноте</li>
+</ul>
+</div>
+<div class="card">
+<h3>Обработка фотографий</h3>
+<ul class="checklist">
+<li>Lightroom Workflow</li>
+<li>Color Correction</li>
+<li>Skin Tones</li>
+<li>Exposure Correction</li>
+<li>Batch Editing</li>
+<li>Retouching</li>
+<li>Выбор лучших кадров (Culling)</li>
+<li>Экспорт и доставка галереи</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- VIDEOGRAPHY -->
+
+<section class="section-dark">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 02 • Videography</div>
+<h2>Свадебная видеография: от первого кадра до готового фильма</h2>
+<p>Научимся не просто записывать происходящее, а создавать историю, которую молодожены захотят пересматривать спустя десятилетия.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Настройки видеокамеры</h3>
+<ul class="checklist">
+<li>Frame Rate: 24p, 30p, 60p</li>
+<li>Shutter Angle / Shutter Speed</li>
+<li>ISO и Aperture</li>
+<li>White Balance</li>
+<li>Picture Profiles</li>
+<li>Log и стандартные профили</li>
+<li>Bitrate и Codecs</li>
+<li>Разрешение и экспозиция</li>
+</ul>
+</div>
+<div class="card">
+<h3>Кинематографическая съемка</h3>
+<ul class="checklist">
+<li>Establishing Shots</li>
+<li>Wide, Medium, Close-up</li>
+<li>Detail Shots</li>
+<li>Camera Movement</li>
+<li>Gimbal и Handheld</li>
+<li>Slow Motion</li>
+<li>B-roll и Cutaways</li>
+<li>Continuity</li>
+</ul>
+</div>
+<div class="card">
+<h3>Звук — половина видео</h3>
+<ul class="checklist">
+<li>Lavalier Microphones</li>
+<li>Wireless Systems</li>
+<li>Shotgun Microphones</li>
+<li>Audio Recorder</li>
+<li>DJ Mixer Feed</li>
+<li>Gain Staging</li>
+<li>Monitoring и Headphones</li>
+<li>Backup Audio Recording</li>
+</ul>
+</div>
+<div class="card">
+<h3>Монтаж и финальный фильм</h3>
+<ul class="checklist">
+<li>Video Editing Workflow</li>
+<li>Multicam Editing</li>
+<li>Audio Sync</li>
+<li>Color Correction</li>
+<li>Color Grading</li>
+<li>Music Selection и Licensing</li>
+<li>Highlight Trailer</li>
+<li>Full Wedding Film</li>
+</ul>
+</div>
+<div class="card">
+<h3>Работа с файлами</h3>
+<ul class="checklist">
+<li>Memory Cards</li>
+<li>Dual Card Recording</li>
+<li>File Organization</li>
+<li>3-2-1 Backup Strategy</li>
+<li>External SSD и HDD</li>
+<li>Cloud Backup</li>
+<li>Проверка копий</li>
+<li>Передача материалов клиенту</li>
+</ul>
+</div>
+<div class="card">
+<h3>Резервирование техники</h3>
+<ul class="checklist">
+<li>Backup Camera</li>
+<li>Backup Lenses</li>
+<li>Backup Audio</li>
+<li>Backup Lighting</li>
+<li>Дополнительные карты памяти</li>
+<li>Аккумуляторы и питание</li>
+<li>Аварийные решения</li>
+<li>План B для съемки</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WEDDING WORKFLOW -->
+
+<section id="program">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 03 • Real American Weddings</div>
+<h2>Как снимается настоящая американская свадьба — от Preparation до Sparkler Exit</h2>
+<p>
+Разберем каждый этап свадебного дня, его последовательность, обязательные кадры, особенности съемки и распространенные ошибки.
+</p>
+</div>
+
+<h3>01. PREPARATION — подготовка невесты и жениха</h3>
+<p>Утренние приготовления. Это не просто красивые детали — это начало истории свадебного дня.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Bridal Details</h3>
+<ul class="checklist">
+<li>Wedding Dress — свадебное платье</li>
+<li>Wedding Shoes — туфли</li>
+<li>Wedding Rings — кольца</li>
+<li>Bridal Bouquet — букет</li>
+<li>Jewelry и Accessories</li>
+<li>Invitation Suite</li>
+<li>Perfume и Personal Details</li>
+</ul>
+</div>
+<div class="card">
+<h3>Bridal Preparation</h3>
+<ul class="checklist">
+<li>Hair Styling — прическа</li>
+<li>Makeup Application — макияж</li>
+<li>Bridesmaids Getting Ready</li>
+<li>Mother of the Bride</li>
+<li>Final Bridal Look</li>
+<li>Putting on the Dress</li>
+<li>Veil и Final Touches</li>
+</ul>
+</div>
+<div class="card">
+<h3>Groom Preparation</h3>
+<ul class="checklist">
+<li>Groom Details</li>
+<li>Suit и Tie</li>
+<li>Cufflinks и Watch</li>
+<li>Groomsmen Getting Ready</li>
+<li>Father of the Groom</li>
+<li>Final Groom Portraits</li>
+<li>Departure to Ceremony</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h3>Дополнительные сцены Preparation</h3>
+<p>Bridal Portraits, Bridesmaids Portraits, Bride with Parents, Groom with Parents, Bride Leaving Home, Groom Leaving Home, Limousine / Wedding Car, Arrival at Venue.</p>
+<p><strong>Разберем:</strong> где начинать съемку, сколько времени уделять деталям, как работать в небольших комнатах, как не мешать визажисту и парикмахеру, как использовать естественный свет и как не пропустить момент, когда невеста впервые надевает платье.</p>
+</div>
+
+<div class="quote">
+Важный принцип: Preparation нельзя снимать хаотично. Нужно понимать последовательность событий и заранее знать, какие кадры могут больше не повториться.
+</div>
+
+<h3>02. FIRST LOOK — первая встреча</h3>
+<div class="card">
+<p>First Look — один из самых эмоциональных моментов свадебного дня.</p>
+<ul class="checklist">
+<li>Как выбрать место для First Look</li>
+<li>Где разместить фотографа и видеографа</li>
+<li>Как снимать реакцию жениха</li>
+<li>Как не оказаться в кадре второго оператора</li>
+<li>Как использовать естественный свет</li>
+<li>Как снять общий план и крупные эмоции</li>
+<li>Как организовать съемку без лишних подсказок</li>
+</ul>
+</div>
+
+<h3>03. CEREMONY — свадебная церемония</h3>
+<p>Самый ответственный этап. Многие события происходят один раз и не могут быть повторены.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Ceremony Site B-rolls</h3>
+<ul class="checklist">
+<li>Общий вид площадки</li>
+<li>Altar / Wedding Arch</li>
+<li>Floral Arrangements</li>
+<li>Guest Seating</li>
+<li>Aisle Decorations</li>
+<li>Wedding Signage</li>
+<li>Детали оформления</li>
+</ul>
+</div>
+<div class="card">
+<h3>Processional</h3>
+<ul class="checklist">
+<li>Parents Processional</li>
+<li>Bridesmaids Processional</li>
+<li>Groomsmen Processional</li>
+<li>Flower Girl</li>
+<li>Ring Bearer</li>
+<li>Groom Entrance</li>
+<li>Bride Entrance</li>
+</ul>
+</div>
+<div class="card">
+<h3>Ceremony Highlights</h3>
+<ul class="checklist">
+<li>Parents' Reactions</li>
+<li>Guest Reactions</li>
+<li>Officiant</li>
+<li>Wedding Vows</li>
+<li>Ring Exchange</li>
+<li>Unity Ceremony</li>
+<li>Newlyweds Kiss</li>
+<li>Recessional</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h3>Unity Ceremony — свадебные ритуалы</h3>
+<p>Разберем съемку Sand Ceremony (песочная церемония), Unity Candle (свечи), Handfasting (соединение рук лентами) и других традиций.</p>
+<p>Как заранее узнать порядок действий, выбрать ракурс, настроить экспозицию, не перекрыть участников и не нарушить церемонию.</p>
+</div>
+
+<div class="card">
+<h3>Правила съемки в церквях и храмах</h3>
+<ul class="checklist">
+<li>Разрешение на фото- и видеосъемку</li>
+<li>Ограничения по перемещению</li>
+<li>Запрет на вспышки и дополнительный свет</li>
+<li>Работа с низкой освещенностью</li>
+<li>Особенности разных конфессий и традиций</li>
+<li>Позиции камер и фотографов</li>
+<li>Уважение к священнослужителям и гостям</li>
+</ul>
+</div>
+
+<h3>04. BRIDAL PARTY & NEWLYWEDS PHOTOSHOOT</h3>
+
+<div class="grid">
+<div class="card">
+<h3>Bridal Party</h3>
+<p>Групповые фотографии подружек невесты, друзей жениха и всей свадебной компании.</p>
+</div>
+<div class="card">
+<h3>Family Formals</h3>
+<p>Семейные портреты, родители, родственники, общие фотографии с обеими семьями.</p>
+</div>
+<div class="card">
+<h3>Newlyweds Photoshoot</h3>
+<p>Романтическая фотосессия молодоженов, портреты, постановочные кадры и эмоциональные моменты.</p>
+</div>
+</div>
+
+<p>Разберем posing, directing, выбор фона, композицию, работу с естественным и искусственным светом, организацию групп, скорость съемки и создание разнообразной серии кадров.</p>
+
+<h3>05. RECEPTION — свадебный банкет</h3>
+
+<div class="grid">
+<div class="card">
+<h3>Reception Details</h3>
+<ul class="checklist">
+<li>Reception Room</li>
+<li>Table Settings</li>
+<li>Centerpieces</li>
+<li>Wedding Cake</li>
+<li>Place Cards</li>
+<li>Guest Book</li>
+<li>Lighting и Decor</li>
+</ul>
+</div>
+<div class="card">
+<h3>Grand Entrance</h3>
+<ul class="checklist">
+<li>Parents Entrance</li>
+<li>Bridal Party Entrance</li>
+<li>Grand Entrance of Newlyweds</li>
+<li>MC Announcements</li>
+<li>Guest Reactions</li>
+</ul>
+</div>
+<div class="card">
+<h3>Reception Events</h3>
+<ul class="checklist">
+<li>First Dance</li>
+<li>Father-Daughter Dance</li>
+<li>Mother-Son Dance</li>
+<li>Toasts и Speeches</li>
+<li>Bouquet Toss</li>
+<li>Garter Toss (если проводится)</li>
+<li>Wedding Cake Cutting</li>
+<li>Open Dance Floor</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h3>Как не пропустить важные моменты?</h3>
+<p>Разберем свадебный Timeline, работу с Wedding Planner, DJ и MC, предварительное согласование событий, позиции камер, распределение задач между фотографом и видеографом и подготовку к каждому важному моменту.</p>
+<p>Отдельно поговорим о типичных ошибках начинающих: опоздание к началу события, разряженные аккумуляторы, отсутствие карты памяти, неправильная позиция камеры, пропущенные речи, потерянный звук и слишком позднее начало подготовки к важному кадру.</p>
+</div>
+
+<h3>06. SPARKLER EXIT — финальный выход молодоженов</h3>
+
+<div class="card">
+<p>Финальная сцена свадьбы, которая часто становится одним из самых эффектных кадров фильма.</p>
+<ul class="checklist">
+<li>Подготовка оборудования заранее</li>
+<li>Работа в условиях низкой освещенности</li>
+<li>Экспозиция и фокусировка</li>
+<li>Расположение фотографа и видеографа</li>
+<li>Работа с движением и выдержкой</li>
+<li>Свет от бенгальских огней</li>
+<li>Защита оборудования от искр</li>
+<li>Организация безопасной зоны съемки</li>
+</ul>
+<p>Отдельная тема — переход из теплого помещения на холодную улицу: конденсат, запотевание линз, перепад температуры, защита электроники и правильная акклиматизация оборудования.</p>
+</div>
+
+</div>
+</section>
+
+<!-- VENUES -->
+
+<section class="section-dark">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 04 • Wedding Venues</div>
+<h2>Особенности работы на разных американских площадках</h2>
+<p>Каждая площадка имеет свои правила, акустику, освещение, ограничения и организационные особенности.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Churches & Temples</h3>
+<p>Церкви, храмы, религиозные церемонии. Разрешения, ограничения, позиции, освещение и уважение к традициям.</p>
+</div>
+<div class="card">
+<h3>Country Clubs</h3>
+<p>Большие территории, гольф-поля, банкетные залы, правила доступа, парковка и перемещение между зонами.</p>
+</div>
+<div class="card">
+<h3>Hotels & Ballrooms</h3>
+<p>Номера для Preparation, бальные залы, искусственный свет, сложные отражения и работа с персоналом.</p>
+</div>
+<div class="card">
+<h3>Restaurants</h3>
+<p>Ограниченное пространство, гости рядом с оборудованием, сложный свет и особенности съемки банкета.</p>
+</div>
+<div class="card">
+<h3>Outdoor Weddings</h3>
+<p>Ветер, дождь, яркое солнце, контровой свет, переменная погода и резервные сценарии.</p>
+</div>
+<div class="card">
+<h3>Private Estates</h3>
+<p>Частные территории, логистика, доступ к площадке, перемещение оборудования и согласование условий.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LOGISTICS -->
+
+<section>
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 05 • Wedding Day Logistics</div>
+<h2>Как успевать везде и не превращать свадебный день в хаос</h2>
+<p>Профессионал отличается не только красивой картинкой. Он умеет организовать собственную работу и заранее предусмотреть проблемы.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Parking Strategy</h3>
+<p>Как выбирать место парковки, чтобы быстро перемещаться между Preparation, Ceremony и Reception, иметь доступ к запасному оборудованию и не терять время на переноску техники.</p>
+</div>
+<div class="card">
+<h3>Equipment Placement</h3>
+<p>Как размещать камеры, штативы, свет и стойки так, чтобы они не мешали гостям, персоналу и церемонии.</p>
+</div>
+<div class="card">
+<h3>Camera Positioning</h3>
+<p>Как выбирать ракурсы, избегать перекрытия камеры людьми, не мешать второму фотографу и получать чистые кадры.</p>
+</div>
+<div class="card">
+<h3>Lighting Interference</h3>
+<p>Как избежать конфликтов света, нежелательных теней, отражений, пересветов и влияния чужого оборудования.</p>
+</div>
+<div class="card">
+<h3>Audio Interference</h3>
+<p>Как бороться с радиопомехами, наводками, перегрузкой сигнала, неправильным размещением микрофонов и проблемами с DJ mixer.</p>
+</div>
+<div class="card">
+<h3>Team Coordination</h3>
+<p>Как согласовывать позиции и действия с другими фотографами, видеографами, DJ, MC, Wedding Planner, артистами и танцорами.</p>
+</div>
+</div>
+
+<h3>Отдельно изучим:</h3>
+<ul class="checklist">
+<li>Как правильно распределять зоны ответственности между участниками команды.</li>
+<li>Как договариваться о кадрах и не мешать друг другу.</li>
+<li>Как согласовать размещение камер и света с площадкой.</li>
+<li>Как не создавать опасных препятствий для гостей.</li>
+<li>Как использовать кабельные фиксаторы, стойки и безопасное размещение оборудования.</li>
+<li>Как заранее согласовать доступ к DJ mixer и аудиосистеме.</li>
+<li>Как предусмотреть резервный маршрут перемещения.</li>
+<li>Как вести себя, если таймлайн свадьбы неожиданно изменился.</li>
+</ul>
+</div>
+</section>
+
+<!-- BUSINESS -->
+
+<section class="section-dark">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Блок 06 • Wedding Photography Business in USA</div>
+<h2>Как находить клиентов, договариваться и получать первые заказы</h2>
+<p>Уметь хорошо снимать — только часть профессии. Нужно еще уметь продавать свои услуги, общаться с клиентами и правильно организовывать бизнес.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Поиск клиентов</h3>
+<ul class="checklist">
+<li>Facebook и локальные группы</li>
+<li>Instagram и Reels</li>
+<li>Google Business Profile</li>
+<li>WeddingWire и The Knot</li>
+<li>Свадебные выставки</li>
+<li>Networking</li>
+<li>Рекомендации и Referrals</li>
+<li>Партнерства с DJ и Planner</li>
+</ul>
+</div>
+<div class="card">
+<h3>Общение и продажи</h3>
+<ul class="checklist">
+<li>Первое обращение клиента</li>
+<li>Client Consultation</li>
+<li>Discovery Call</li>
+<li>Подготовка предложений</li>
+<li>Pricing и Packages</li>
+<li>Переговоры</li>
+<li>Follow-up</li>
+<li>Работа с возражениями</li>
+</ul>
+</div>
+<div class="card">
+<h3>Договоры и юридическая сторона</h3>
+<ul class="checklist">
+<li>Photography / Videography Contract</li>
+<li>Retainer и Payment Schedule</li>
+<li>Cancellation Policy</li>
+<li>Rescheduling</li>
+<li>Overtime Fees</li>
+<li>Image Usage и Copyright</li>
+<li>Model Release</li>
+<li>Liability и ответственность</li>
+</ul>
+</div>
+<div class="card">
+<h3>Страхование и бизнес</h3>
+<ul class="checklist">
+<li>Business Liability Insurance</li>
+<li>Equipment Insurance</li>
+<li>Certificate of Insurance (COI)</li>
+<li>Business Registration</li>
+<li>Налоговые обязательства</li>
+<li>Учет расходов и доходов</li>
+<li>W-9 и работа с подрядчиками</li>
+<li>Разделение личных и бизнес-финансов</li>
+</ul>
+</div>
+<div class="card">
+<h3>Создание портфолио</h3>
+<ul class="checklist">
+<li>Portfolio Building</li>
+<li>Styled Shoots</li>
+<li>Second Shooting</li>
+<li>Работа с ассистентом</li>
+<li>Выбор лучших кадров</li>
+<li>Создание Highlight Reel</li>
+<li>Отзывы клиентов</li>
+<li>Публикация работ</li>
+</ul>
+</div>
+<div class="card">
+<h3>Работа после свадьбы</h3>
+<ul class="checklist">
+<li>Client Communication</li>
+<li>Backup и Storage</li>
+<li>Editing Workflow</li>
+<li>Delivery Deadlines</li>
+<li>Online Galleries</li>
+<li>Video Delivery</li>
+<li>Получение Reviews</li>
+<li>Повторные рекомендации</li>
+</ul>
+</div>
+</div>
+
+<div class="quote">
+Профессиональная работа — это не только нажать кнопку затвора. Это ответственность за результат, отношения с клиентом, сохранность материалов и выполнение обещаний.
+</div>
+
+<p class="small">
+Вопросы регистрации бизнеса, налогообложения, договоров и страхования рассматриваются с учетом того, что требования могут отличаться в зависимости от штата, города, площадки и формата работы. Обучение не заменяет юридическую, налоговую или страховую консультацию.
+</p>
+</div>
+</section>
+
+<!-- TRAINING -->
+
+<section>
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Как проходит обучение</div>
+<h2>Не просто посмотреть уроки. Научиться работать.</h2>
+<p>Обучение проходит онлайн, индивидуально, с разбором ваших вопросов и практических задач.</p>
+</div>
+
+<div class="steps">
+<div class="step">
+<h3>Знакомство и определение уровня</h3>
+<p>Обсуждаем ваши цели, опыт, имеющееся оборудование, бюджет и то, с чего разумнее начать.</p>
+</div>
+<div class="step">
+<h3>Подбор оборудования</h3>
+<p>Составляем стартовый комплект под ваш бюджет. Разбираемся, что покупать сейчас, а что можно приобрести позднее.</p>
+</div>
+<div class="step">
+<h3>Освоение камеры, света и звука</h3>
+<p>Настройки, практика, работа с объективами, вспышками, микрофонами и резервными системами.</p>
+</div>
+<div class="step">
+<h3>Практическая съемка</h3>
+<p>Выполняете задания, снимаете реальные сцены, отправляете материалы на разбор.</p>
+</div>
+<div class="step">
+<h3>Подготовка к американской свадьбе</h3>
+<p>Изучаем свадебный Timeline, последовательность событий, этикет, площадки, командную работу и оборудование.</p>
+</div>
+<div class="step">
+<h3>Бизнес и поиск заказов</h3>
+<p>Разбираем портфолио, клиентские переговоры, стоимость услуг, договоры, страховку и продвижение.</p>
+</div>
+<div class="step">
+<h3>Разбор результатов и дальнейшая практика</h3>
+<p>Анализируем ваши фотографии и видео, исправляем ошибки и закрепляем навыки.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- UNLIMITED -->
+
+<section class="section-dark">
+<div class="container center">
+<div class="eyebrow">Обучение с индивидуальным подходом</div>
+<h2>Не по календарю. По результату.</h2>
+<p style="max-width:760px;margin:20px auto">
+Я не устанавливаю искусственный срок, за который вы обязаны освоить профессию. Теория, практические задания, онлайн-консультации и разбор ваших работ продолжаются до достижения согласованного результата.
+</p>
+<div class="card" style="max-width:750px;margin:35px auto;text-align:left">
+<h3>Что входит в обучение</h3>
+<ul class="checklist">
+<li>PDF-материалы и обучающие инструкции</li>
+<li>Онлайн-консультации по видеосвязи</li>
+<li>Индивидуальные объяснения и демонстрации</li>
+<li>Практические задания</li>
+<li>Разбор фотографий и видеоматериалов</li>
+<li>Ответы на вопросы по оборудованию и съемке</li>
+<li>Помощь в подготовке к первым заказам</li>
+<li>Обучение до взаимно согласованного завершения программы</li>
+</ul>
+<p class="small">
+Формат, график консультаций, сроки обратной связи, объем материалов и условия продолжительности сопровождения согласовываются заранее. Завершение обучения определяется по взаимному согласию сторон.
+</p>
+</div>
+</div>
+</section>
+
+<!-- WHO -->
+
+<section>
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">Кому подойдет обучение</div>
+<h2>Начать можно с разного уровня</h2>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Полный новичок</h3>
+<p>Никогда не снимали профессионально, но хотите освоить новую специальность.</p>
+</div>
+<div class="card">
+<h3>Любитель с камерой</h3>
+<p>Уже фотографируете, но хотите перейти к коммерческой съемке.</p>
+</div>
+<div class="card">
+<h3>Начинающий видеограф</h3>
+<p>Хотите научиться снимать свадьбы и создавать полноценные свадебные фильмы.</p>
+</div>
+<div class="card">
+<h3>Фотограф после фотошколы</h3>
+<p>Знаете теорию, но не хватает практики и понимания реальной работы на свадьбе.</p>
+</div>
+<div class="card">
+<h3>Видеограф, желающий расшириться</h3>
+<p>Хотите добавить свадебную фотографию или освоить второй вид услуг.</p>
+</div>
+<div class="card">
+<h3>Тот, кто хочет работать в США</h3>
+<p>Хотите разобраться в американской свадебной индустрии и ее особенностях.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section-dark faq" id="faq">
+<div class="container">
+<div class="section-intro">
+<div class="eyebrow">FAQ</div>
+<h2>Частые вопросы</h2>
+</div>
+
+<details>
+<summary>Нужно ли иметь профессиональную камеру?</summary>
+<p>Нет. Начнем с того, что у вас есть, и определим разумный стартовый комплект. В некоторых случаях можно начать с подержанной техники и постепенно ее улучшать.</p>
+</details>
+
+<details>
+<summary>Можно ли начать с бюджетом около $500?</summary>
+<p>Да, можно рассмотреть бюджетный старт, особенно на вторичном рынке. Но конкретный комплект зависит от камеры, объективов, состояния техники и выбранного направления. Для полноценной свадебной работы обязательно нужно предусмотреть резервирование критически важного оборудования.</p>
+</details>
+
+<details>
+<summary>Нужно ли знать английский язык?</summary>
+<p>Базовый английский будет большим преимуществом для общения с клиентами и свадебной командой. В обучении мы будем использовать реальные английские термины американской свадебной индустрии, чтобы вы привыкали к ним заранее.</p>
+</details>
+
+<details>
+<summary>Можно ли научиться одновременно фотографии и видеографии?</summary>
+<p>Да. Программа включает оба направления. При этом последовательность и объем занятий определяются вашим уровнем и целями.</p>
+</details>
+
+<details>
+<summary>Сколько времени занимает обучение?</summary>
+<p>Мы не привязываем результат к искусственному количеству недель. Продолжительность и формат сопровождения согласовываются индивидуально, а завершение определяется по взаимному согласию.</p>
+</details>
+
+<details>
+<summary>Будут ли реальные практические задания?</summary>
+<p>Да. Вы будете выполнять задания, присылать материалы и получать разбор. Теория должна сразу превращаться в практический навык.</p>
+</details>
+
+<details>
+<summary>Гарантируете ли вы получение первых заказов?</summary>
+<p>Я помогу подготовиться к коммерческой работе, разобраться в поиске клиентов, портфолио, переговорах и организации съемки. Однако получение заказов и доход зависят также от ваших действий, рынка и других обстоятельств.</p>
+</details>
+
+<details>
+<summary>Сколько стоит обучение?</summary>
+<p>Стоимость курса приятно удивит. Напишите мне, расскажите о своем опыте и целях — я объясню условия обучения и стоимость.</p>
+</details>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container center">
+<div class="eyebrow">Ваш следующий шаг</div>
+<h2>Возможно, именно сейчас начинается ваша новая профессия.</h2>
+<p style="max-width:720px;margin:20px auto">
+Необязательно иметь дорогую камеру, диплом киношколы или многолетний опыт. Важно желание учиться, практиковаться и понимать, что вы делаете.
+</p>
+
+<div class="price-box">
+<div class="eyebrow">Практическое обучение фотографии и видеографии</div>
+<h2>Готовы снимать свадьбы?</h2>
+<p>Напишите мне сообщение с простой фразой:</p>
+<div class="big">«Хочу снимать свадьбы»</div>
+<p>Расскажите, есть ли у вас камера, что вы уже умеете и чему хотите научиться.</p>
+
+<div class="buttons" style="justify-content:center">
+<a class="btn" href="https://www.facebook.com/taliev/" target="_blank" rel="noopener">НАПИСАТЬ В FACEBOOK</a>
+<a class="btn btn-outline" href="mailto:artsingletv@gmail.com?subject=Хочу%20снимать%20свадьбы">НАПИСАТЬ EMAIL</a>
+</div>
+
+<p style="margin-top:30px">
+<a href="https://vk.ru/tofaliev" target="_blank" rel="noopener" class="gold">ВКонтакте</a>
+</p>
+
+<p class="small">Стоимость и условия обучения обсуждаются индивидуально.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="logo">WEDDING PHOTO & VIDEO</div>
+<p>Практическое обучение свадебной фотографии и видеографии в США.</p>
+<p>Facebook: facebook.com/taliev/</p>
+<p>Email: artsingletv@gmail.com</p>
+<p>ВКонтакте: vk.ru/tofaliev</p>
+<p class="small">© 2026. Все права защищены.</p>
+</div>
+</footer>
+
+</body>
+</html>
